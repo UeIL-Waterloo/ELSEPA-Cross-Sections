@@ -1,8 +1,8 @@
 import numpy as np
 
 # === File Paths ===
-DATA_DIR = r"C:\Users\gbras\OneDrive\PhD Files\Electron Imaging Lab\Software\Python\ELSEPA Cross Sections\data\S DCS Data"
-PLOTS_DIR = r"C:\Users\gbras\OneDrive\PhD Files\Electron Imaging Lab\Software\Python\ELSEPA Cross Sections\plots"
+DATA_DIR = r".\data\S DCS Data"
+PLOTS_DIR = r".\plots"
 
 # === Physical Constants ===
 H = 4.135667696e-15      # eV*s
