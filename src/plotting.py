@@ -8,21 +8,20 @@ def plot_cross_sections_vs_energy(energies_keV, eff_curves, total_curve, eff_lab
     eff_labels: list of str, labels for each effective curve
     """
     plt.figure(figsize=(7, 5))
-    # Plot effective curves
     for i, curve in enumerate(eff_curves):
         label = eff_labels[i] if eff_labels else f"Eff {i+1}"
         plt.plot(energies_keV, curve[:, 1], label=label)
     # Plot total cross section as solid red line
     plt.plot(energies_keV, total_curve[:, 1], color='red', label=total_label)
-    plt.xlabel("E (keV)", fontsize=14)
-    plt.ylabel("σ_eff (a₀²)", fontsize=14)
+    plt.xlabel("E /keV", fontsize=14)
+    plt.ylabel(r"$σ_{eff,q}$ /a₀²", fontsize=14)
     plt.legend(fontsize=12)
     plt.tight_layout()
     if outpath:
         plt.savefig(outpath, dpi=300)
     plt.show()
 
-def plot_cross_section_ratios(energies_keV, ratio_curves, total_curve=None, labels=None, ylabel="σ_eff / σ_total", outpath=None):
+def plot_cross_section_ratios(energies_keV, ratio_curves, labels=None, outpath=None):
     """
     Plot ratios of effective to total cross section vs energy.
     ratio_curves: list of arrays, each shape (len(energies_keV),)
@@ -30,27 +29,18 @@ def plot_cross_section_ratios(energies_keV, ratio_curves, total_curve=None, labe
     labels: list of str, labels for each ratio curve
     """
     plt.figure(figsize=(7, 5))
-    # Plot ratio curves
     for i, curve in enumerate(ratio_curves):
         label = labels[i] if labels else f"Eff {i+1}"
         plt.plot(energies_keV, curve, label=label)
-    # Plot total/total = 1 as a solid red line, matching the domain
-    if total_curve is not None:
-        if total_curve.ndim == 2:
-            total_vals = total_curve[:, 1]
-        else:
-            total_vals = total_curve
-        total_ratio = total_vals / total_vals  # array of ones, same domain as data
-        plt.plot(energies_keV, total_ratio, color='red', linestyle='-', linewidth=2, label="Total")
-    plt.xlabel("E (keV)", fontsize=14)
-    plt.ylabel(ylabel, fontsize=14)
+    plt.xlabel("E /keV", fontsize=14)
+    plt.ylabel(r"$σ_{eff,q}$ / $σ_{total}$", fontsize=14)
     plt.legend(fontsize=12)
     plt.tight_layout()
     if outpath:
         plt.savefig(outpath, dpi=300)
     plt.show()
 
-def plot_cumulative_curves(curves, s_list, energies_to_plot, xlabel="q (Å⁻¹)", ylabel="σ_eff (a₀²)", outpath=None):
+def plot_cumulative_curves(curves, s_list, energies_to_plot, outpath=None):
     """
     curves: list of arrays, each shape (len(s_list), 2) or (len(s_list),)
     s_list: array of s values (Å⁻¹)
@@ -62,15 +52,15 @@ def plot_cumulative_curves(curves, s_list, energies_to_plot, xlabel="q (Å⁻¹)
             plt.plot(curve[:, 0], curve[:, 1], label=f"{energy/1000:.1f} keV")
         else:
             plt.plot(s_list, curve, label=f"{energy/1000:.1f} keV")
-    plt.xlabel(xlabel, fontsize=14)
-    plt.ylabel(ylabel, fontsize=14)
+    plt.xlabel("q /Å⁻¹", fontsize=14)
+    plt.ylabel(r"$σ_{eff,E}$ /a₀²", fontsize=14)
     plt.legend(title="Energy", fontsize=12)
     plt.tight_layout()
     if outpath:
         plt.savefig(outpath, dpi=300)
     plt.show()
 
-def plot_ratio_curves(ratio_curves, s_list, energies_to_plot, ref_energy, xlabel="q (Å⁻¹)", ylabel=None, outpath=None):
+def plot_ratio_curves(ratio_curves, s_list, energies_to_plot, ref_energy, outpath=None):
     """
     Plot ratios of effective cross sections to a reference energy.
     Drops the first s_list value (usually s=0) to avoid 0/0.
@@ -81,16 +71,15 @@ def plot_ratio_curves(ratio_curves, s_list, energies_to_plot, ref_energy, xlabel
     s_list_pos = s_list[1:]
     for curve, energy in zip(ratio_curves, energies_to_plot):
         plt.plot(s_list_pos, curve[1:], label=f"{energy/1000:.1f} keV")
-    plt.xlabel(xlabel, fontsize=14)
-    if ylabel:
-        plt.ylabel(ylabel, fontsize=14)
+    plt.xlabel("q /Å⁻¹", fontsize=14)
+    plt.ylabel(r"$σ_{eff,E}$ / $σ_{eff,5 MeV}$", fontsize=14)
     plt.legend(title="Energy", fontsize=12)
     plt.tight_layout()
     if outpath:
         plt.savefig(outpath, dpi=300)
     plt.show()
 
-def plot_theory_scaling(energies_keV, scaled_curves, labels=None, ylabel="σ × β²", outpath=None):
+def plot_theory_scaling(energies_keV, scaled_curves, labels=None, outpath=None):
     """
     Plot cross sections multiplied by a scaling factor (e.g., β²) vs energy.
     scaled_curves: list of arrays, each shape (len(energies_keV),)
@@ -100,8 +89,8 @@ def plot_theory_scaling(energies_keV, scaled_curves, labels=None, ylabel="σ × 
     for i, curve in enumerate(scaled_curves):
         label = labels[i] if labels else f"Curve {i+1}"
         plt.plot(energies_keV, curve, label=label)
-    plt.xlabel("E (keV)", fontsize=14)
-    plt.ylabel(ylabel, fontsize=14)
+    plt.xlabel("E /keV", fontsize=14)
+    plt.ylabel(r"$β²σ_{eff,q}$", fontsize=14)
     plt.legend(fontsize=12)
     plt.tight_layout()
     if outpath:

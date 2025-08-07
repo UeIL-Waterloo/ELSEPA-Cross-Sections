@@ -69,8 +69,7 @@ def main():
 
     # Plot cumulative curves
     plotting.plot_cumulative_curves(
-        cumul_curves, s_list, energies_to_plot,
-        xlabel="q (Å⁻¹)", ylabel="σ_eff (a₀²)"
+        cumul_curves, s_list, energies_to_plot
     )
 
     # --- Cumulative curve ratios ---
@@ -83,11 +82,9 @@ def main():
         ratio_curves.append(ratio)
 
     plotting.plot_ratio_curves(
-        ratio_curves, s_list, energies_to_plot,
-        ref_energy=energies_to_plot[-1],
-        xlabel="q (Å⁻¹)", ylabel="σ_eff / σ_eff,ref"
+        ratio_curves, s_list, energies_to_plot, ref_energy=energies_to_plot[-1]
     )
-
+ 
     # --- Theory scaling (e.g., multiply by β²) ---
     # Define the scaling factor (β²)
     def gamma_rel(K):
@@ -113,11 +110,7 @@ def main():
         ENERGIES_KEV,
         all_scaled_curves,
         labels=all_labels,
-        ylabel="σ × β²"
     )
 
 if __name__ == "__main__":
-    main()
-
-# something to place a breakpoint on
-stop = 1
+    main() 
