@@ -6,7 +6,7 @@
 
 Create a python environment for installing and executing the python modules.  From a terminal window.
 
-`python -m venv venv`
+`python -3.11 -m venv venv`
 
 If you are using VS Code, after issuing the above command it may prompt that it noticed that a new python environment was created and ask you if you want to utilize this python environment for your workspace.  If so, then select yes.  Then activate this new python environment.
 

@@ -7,6 +7,7 @@
             "type": "python",
             "request": "launch",
             "program": "${workspaceFolder}/src/main.py",
+            "cwd": "${workspaceFolder}/src",
             "args": [
                 "-d",
                 "${workspaceFolder}/data/S DCS Data"
@@ -18,6 +19,7 @@
             "type": "python",
             "request": "launch",
             "program": "${workspaceFolder}/src/main.py",
+            "cwd": "${workspaceFolder}/src",
             "args": [
                 "-d",
                 "${workspaceFolder}/data/Au DCS Data"
