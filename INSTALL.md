@@ -8,12 +8,12 @@ Create a python environment for installing and executing the python modules.  Fr
 
 `python -m venv venv`
 
-Activate the python environment.
+If you are using VS Code, after issuing the above command it may prompt that it noticed that a new python environment was created and ask you if you want to utilize this python environment for your workspace.  If so, then select yes.  Then activate this new python environment.
 
 `.\venv\Scripts\activate`
 
-This should prefix the command prompt in the terminal with (venv).  Install all of the required modules.
+This should prefix the command prompt in the terminal with (.venv).  Install all of the required modules.
 
-`pip install -r requirements`
+`pip install -r requirements.txt`
 
-Execution begins in main.py.
+Execution begins in main.py.  Be sure to select the correct python command interpreter which would be located in ${workspace}/venv/Scripts/python.exe.  You can select this intepreter from the VS Code command interpreter (ctrl + shift + p) and enter "Python: Select Interpreter".

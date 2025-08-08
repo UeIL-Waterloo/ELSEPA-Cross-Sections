@@ -1,0 +1,17 @@
+// Execution environment for running the program with different DCS data sets
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run main.py with Sulphur DCS Data",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/main.py",
+            "args": [
+                "-d",
+                "${workspaceFolder}/data/S DCS Data"
+            ],
+            "console": "integratedTerminal"
+        }
+    ]
+}

@@ -1,14 +1,20 @@
-# Byte-compiled / optimized / DLL files
+# Byte-compiled / optimized / DLL files at root dir
 __pycache__/
 *.py[cod]
 *$py.class
 
-# Virtual environment
+# Byte-compiled / optimized / DLL files at src dir
+src/__pycache__/
+src/*.py[cod]
+src/*$py.class
+
+# Common Python Virtual environment directories
 venv/
+.venv/
 .env/
 
 # VS Code settings
-.vscode/
+#.vscode/
 
 # Distribution / packaging
 build/
