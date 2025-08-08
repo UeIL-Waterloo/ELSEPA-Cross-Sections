@@ -12,6 +12,17 @@
                 "${workspaceFolder}/data/S DCS Data"
             ],
             "console": "integratedTerminal"
+        },
+        {
+            "name": "Run main.py with Gold DCS Data",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/main.py",
+            "args": [
+                "-d",
+                "${workspaceFolder}/data/Au DCS Data"
+            ],
+            "console": "integratedTerminal"
         }
     ]
 }
