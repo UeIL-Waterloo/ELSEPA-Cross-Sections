@@ -1,5 +1,5 @@
 import numpy as np
-import sys, argparse
+import argparse
 from config import DATA_DIR, ENERGIES, ENERGIES_KEV, SRANGES
 from utils import (
     get_file_association, get_nearest_file, load_data, interpolate_dcs,
@@ -15,7 +15,6 @@ def main():
     data_dir = args.data_dir
 
     assoc = get_file_association(data_dir)
-    # assoc = get_file_association(DATA_DIR)
     eff_curves = [[] for _ in SRANGES]
     total_curve = []
 

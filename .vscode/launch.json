@@ -1,7 +1,44 @@
 // Execution environment for running the program with different DCS data sets
 {
     "version": "0.2.0",
+    
     "configurations": [
+                {
+            "name": "Run main.py with Carbon DCS Data",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/main.py",
+            "cwd": "${workspaceFolder}/src",
+            "args": [
+                "-d",
+                "${workspaceFolder}/data/C DCS Data"
+            ],
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Run main.py with Oxygen DCS Data",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/main.py",
+            "cwd": "${workspaceFolder}/src",
+            "args": [
+                "-d",
+                "${workspaceFolder}/data/O DCS Data"
+            ],
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Run main.py with Silicon DCS Data",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/main.py",
+            "cwd": "${workspaceFolder}/src",
+            "args": [
+                "-d",
+                "${workspaceFolder}/data/Si DCS Data"
+            ],
+            "console": "integratedTerminal"
+        },
         {
             "name": "Run main.py with Sulphur DCS Data",
             "type": "python",
@@ -11,6 +48,18 @@
             "args": [
                 "-d",
                 "${workspaceFolder}/data/S DCS Data"
+            ],
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Run main.py with Silver DCS Data",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/main.py",
+            "cwd": "${workspaceFolder}/src",
+            "args": [
+                "-d",
+                "${workspaceFolder}/data/Ag DCS Data"
             ],
             "console": "integratedTerminal"
         },
