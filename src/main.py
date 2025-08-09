@@ -37,6 +37,7 @@ def main():
     # Convert to numpy arrays for plotting
     eff_curves = [np.array(curve) for curve in eff_curves]
     total_curve = np.array(total_curve)
+    complete_curves = eff_curves + [total_curve]
 
     # Plot effective and total cross sections
     eff_labels = [f"Eff (0→{s[1]} Å⁻¹)" for s in SRANGES]
@@ -46,7 +47,7 @@ def main():
 
     # Plot ratios (effective/total)
     total_vals = total_curve[:, 1]
-    ratio_curves = [curve[:, 1] / total_vals for curve in eff_curves]
+    ratio_curves = [curve[:, 1] / total_vals for curve in complete_curves]
     plotting.plot_cross_section_ratios(
         ENERGIES_KEV, ratio_curves, labels=eff_labels
     )

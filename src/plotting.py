@@ -29,6 +29,7 @@ def plot_cross_section_ratios(energies_keV, ratio_curves, labels=None, outpath=N
     labels: list of str, labels for each ratio curve
     """
     plt.figure(figsize=(7, 5))
+    labels.append("Total")
     for i, curve in enumerate(ratio_curves):
         label = labels[i] if labels else f"Eff {i+1}"
         plt.plot(energies_keV, curve, label=label)
