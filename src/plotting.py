@@ -11,7 +11,6 @@ def plot_cross_sections_vs_energy(energies_keV, eff_curves, total_curve, eff_lab
     for i, curve in enumerate(eff_curves):
         label = eff_labels[i] if eff_labels else f"Eff {i+1}"
         plt.plot(energies_keV, curve[:, 1], label=label)
-    # Plot total cross section as solid red line
     plt.plot(energies_keV, total_curve[:, 1], color='red', label=total_label)
     plt.xlabel("E /keV", fontsize=14)
     plt.ylabel(r"$σ_{eff,q}$ /a₀²", fontsize=14)
@@ -68,7 +67,6 @@ def plot_ratio_curves(ratio_curves, s_list, energies_to_plot, ref_energy, outpat
     Legend shows only numerator energy in keV.
     """
     plt.figure(figsize=(7, 5))
-    # Drop the first point (s=0) from all curves and s_list
     s_list_pos = s_list[1:]
     for curve, energy in zip(ratio_curves, energies_to_plot):
         plt.plot(s_list_pos, curve[1:], label=f"{energy/1000:.1f} keV")
