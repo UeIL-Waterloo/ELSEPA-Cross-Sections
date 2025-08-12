@@ -31,10 +31,13 @@ SRANGES = np.array([
     (0, 20),
 ])
 
+# === Default Plotting Settings ===
+SQUARE_PLOTS = False
+
 __all__ = [
     "DATA_DIR", "PLOTS_DIR",
     "H", "C", "MC2", "E_CHARGE", "A0",
     "E_MIN", "E_BREAK", "E_MAX", "GEOM_STEP", "LIN_STEP",
     "GEOM_ENERGIES", "LIN_ENERGIES", "ENERGIES", "ENERGIES_KEV",
-    "SRANGES"
+    "SRANGES", "SQUARE_PLOTS"
 ]

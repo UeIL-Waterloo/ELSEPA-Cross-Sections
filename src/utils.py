@@ -91,6 +91,43 @@ def total_sigma(K, dcs_interp):
     """
     return integrate_dcs(dcs_interp, 0, np.pi)
 
+# utils/plotting_helpers.py (or anywhere on your path)
+import matplotlib.pyplot as plt
+
+def make_square(ax=None, enabled=True):
+    """
+    Make the axes' drawing box square without changing data scaling.
+    - Call AFTER plotting and BEFORE tight_layout()/savefig() if Matplotlib >= 3.3.
+    - On older Matplotlib (no set_box_aspect), call AFTER tight_layout().
+
+    Parameters
+    ----------
+    ax : matplotlib.axes.Axes or None
+        Target axes; defaults to current axes.
+    enabled : bool
+        If False, no-op (useful for easy toggling).
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes (unchanged if disabled).
+    """
+    if not enabled:
+        return ax if ax is not None else plt.gca()
+
+    ax = ax if ax is not None else plt.gca()
+
+    # Ensure data aspect is normal — we only want the box square.
+    ax.set_aspect('auto', adjustable='box')
+
+    # Preferred (Matplotlib >= 3.3)
+    try:
+        ax.set_box_aspect(1)  # square axes box, independent of data scale
+        return ax
+    except Exception:
+        pass
+
+
 # Usage:
 # data_dir = r"C:\Users\gbras\pyelsepa\Output\S DCS Data"
 # assoc = get_file_association(data_dir)
