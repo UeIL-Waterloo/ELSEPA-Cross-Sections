@@ -33,6 +33,7 @@ SRANGES = np.array([
 
 # === Default Plotting Settings ===
 SQUARE_PLOTS = False
+SHOW_LEGEND = True
 
 __all__ = [
     "DATA_DIR", "PLOTS_DIR",
