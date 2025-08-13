@@ -32,8 +32,9 @@ SRANGES = np.array([
 ])
 
 # === Default Plotting Settings ===
-SQUARE_PLOTS = False
-SHOW_LEGEND = True
+SQUARE_PLOTS = True
+SHOW_LEGEND = False
+FONT_SIZE = 18
 
 __all__ = [
     "DATA_DIR", "PLOTS_DIR",

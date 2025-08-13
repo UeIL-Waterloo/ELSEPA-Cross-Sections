@@ -1,6 +1,6 @@
 import numpy as np
 import argparse
-from config import DATA_DIR, ENERGIES, ENERGIES_KEV, SRANGES, SQUARE_PLOTS, SHOW_LEGEND
+from config import DATA_DIR, ENERGIES, ENERGIES_KEV, SRANGES, SQUARE_PLOTS, SHOW_LEGEND,FONT_SIZE
 from utils import (
     get_file_association, get_nearest_file, load_data, interpolate_dcs,
     effective_sigma, total_sigma
@@ -41,15 +41,17 @@ def main():
     # Plot effective and total cross sections
     eff_labels = [f"Eff (0→{s[1]} Å⁻¹)" for s in SRANGES]
     plotting.plot_cross_sections_vs_energy(
-        ENERGIES_KEV, eff_curves, total_curve, eff_labels=eff_labels, total_label="Total", square=SQUARE_PLOTS, show_legend=SHOW_LEGEND
+        ENERGIES_KEV, eff_curves, total_curve, eff_labels=eff_labels, total_label="Total",
+          square=SQUARE_PLOTS, show_legend=SHOW_LEGEND, font=FONT_SIZE
     )
 
     # Plot ratios (effective/total)
-    total_vals = total_curve[:, 1]
+    """     total_vals = total_curve[:, 1]
     ratio_curves = [curve[:, 1] / total_vals for curve in complete_curves]
     plotting.plot_cross_section_ratios(
-        ENERGIES_KEV, ratio_curves, labels=eff_labels, square=SQUARE_PLOTS, show_legend=SHOW_LEGEND
-    )
+        ENERGIES_KEV, ratio_curves, labels=eff_labels,
+          square=SQUARE_PLOTS, show_legend=SHOW_LEGEND, font=FONT_SIZE
+    ) """
 
     # --- Cumulative curves ---
     # Define s_list (q values in Å⁻¹)
@@ -77,7 +79,8 @@ def main():
 
     # Plot cumulative curves
     plotting.plot_cumulative_curves(
-        cumul_curves, s_list, energies_to_plot, square=SQUARE_PLOTS, show_legend=SHOW_LEGEND
+        cumul_curves, s_list, energies_to_plot,
+          square=SQUARE_PLOTS, show_legend=SHOW_LEGEND, font = FONT_SIZE
     )
 
     # --- Cumulative curve ratios ---
@@ -90,7 +93,8 @@ def main():
         ratio_curves.append(ratio)
 
     plotting.plot_ratio_curves(
-        ratio_curves, s_list, energies_to_plot, ref_energy=energies_to_plot[-1], square=SQUARE_PLOTS, show_legend=SHOW_LEGEND
+        ratio_curves, s_list, energies_to_plot, ref_energy=energies_to_plot[-1],
+          square=SQUARE_PLOTS, show_legend=SHOW_LEGEND, font = FONT_SIZE
     )
  
     # --- Theory scaling (e.g., multiply by β²) ---
@@ -115,7 +119,8 @@ def main():
     all_labels = eff_labels + ["Total × β²"]
 
     plotting.plot_theory_scaling(
-        ENERGIES_KEV, all_scaled_curves, labels=all_labels, square=SQUARE_PLOTS, show_legend=SHOW_LEGEND
+        ENERGIES_KEV, all_scaled_curves, labels=all_labels,
+          square=SQUARE_PLOTS, show_legend=SHOW_LEGEND, font = FONT_SIZE
     )
 
 if __name__ == "__main__":
