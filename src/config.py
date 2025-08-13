@@ -32,8 +32,8 @@ SRANGES = np.array([
 ])
 
 # === Default Plotting Settings ===
-SQUARE_PLOTS = True
-SHOW_LEGEND = False
+SQUARE_PLOTS = False
+SHOW_LEGEND = True
 FONT_SIZE = 18
 
 __all__ = [
