@@ -41,7 +41,7 @@ def plot_cross_section_ratios(energies_keV, ratio_curves, labels=None, outpath=N
         label = labels[i] if labels else f"Eff {i+1}"
         plt.plot(energies_keV, curve, label=label)
     plt.xlabel(r"$\mathit{E}$ /keV", fontsize=font)
-    plt.ylabel(r"$\mathit{σ}_\mathrm{eff,q}$/ $\mathit{σ}_\mathrm{total}$", fontsize=14)
+    plt.ylabel(r"$\mathit{σ}_\mathrm{eff,q}$/ $\mathit{σ}_\mathrm{total}$", fontsize=font)
     plt.gca().tick_params(axis='both', which='major', labelsize=font-2)
     if show_legend:
         plt.legend(fontsize=12)
@@ -91,7 +91,7 @@ def plot_ratio_curves(ratio_curves, s_list, energies_to_plot, ref_energy, outpat
     for curve, energy in zip(ratio_curves, energies_to_plot):
         plt.plot(s_list_pos, curve[1:], label=f"{energy/1000:.1f} keV")
     plt.xlabel(r"$\mathit{q}_\mathrm{max}$ /Å⁻¹", fontsize=font)
-    plt.ylabel(r"$\mathit{σ}_\mathrm{eff,E}$ / $\mathit{σ}_\mathrm{eff,5 MeV}$", fontsize=14)
+    plt.ylabel(r"$\mathit{σ}_\mathrm{eff,E}$ / $\mathit{σ}_\mathrm{eff,5 MeV}$", fontsize=font)
     plt.gca().tick_params(axis='both', which='major', labelsize=font-2)
     if show_legend:
         plt.legend(title="Energy", fontsize=12)
